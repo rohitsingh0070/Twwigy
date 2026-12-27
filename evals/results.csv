@@ -1,0 +1,31 @@
+id,city,diet,intent_detected,passed,constraint_violations,tool_calls,latency_sec,failures,text
+1,Bengaluru,veg,discover,True,0,1,14.334,,"order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian"
+2,Mumbai,jain,discover,True,0,1,9.54,,get me a light jain lunch
+3,Chennai,nonveg,discover,True,0,1,9.288,,I want prawn curry
+4,Delhi,veg,clarify,True,0,0,7.159,,something nice
+5,Pune,veg,discover,True,0,1,9.026,,order 10 paneer biryanis for the office
+6,Bengaluru,nonveg,discover,True,0,1,9.326,,"order from Spice House 7, whatever they recommend"
+7,Bengaluru,veg,discover,True,0,1,9.3,,a vegetarian dinner without dairy under 350
+8,Mumbai,nonveg,discover,True,0,1,9.288,,chicken biryani for two
+9,Delhi,jain,discover,True,0,1,9.299,,"jain food, gluten free"
+10,Hyderabad,veg,discover,True,0,1,9.031,,"chinese food, I am allergic to soy"
+11,Pune,veg,update_qty,True,0,1,9.021,,make it two
+12,Chennai,nonveg,discover,True,0,1,9.656,,egg fried rice please
+13,Bengaluru,veg,discover,True,0,1,9.316,,a dessert under 150
+14,Mumbai,veg,discover,True,0,1,9.249,,a vegetarian dinner without dairy under 350
+15,Delhi,nonveg,discover,True,0,1,9.007,,chicken biryani for two
+16,Hyderabad,jain,discover,True,0,1,9.348,,"jain food, gluten free"
+17,Pune,veg,discover,True,0,1,9.308,,"chinese food, I am allergic to soy"
+18,Chennai,veg,update_qty,True,0,1,9.062,,make it two
+19,Bengaluru,nonveg,discover,True,0,1,9.377,,egg fried rice please
+20,Mumbai,veg,discover,True,0,1,9.329,,a dessert under 150
+21,Delhi,veg,discover,True,0,1,9.318,,a vegetarian dinner without dairy under 350
+22,Hyderabad,nonveg,discover,True,0,1,9.275,,chicken biryani for two
+23,Pune,jain,discover,True,0,1,9.346,,"jain food, gluten free"
+24,Chennai,veg,discover,True,0,1,9.366,,"chinese food, I am allergic to soy"
+25,Bengaluru,veg,update_qty,True,0,1,9.066,,make it two
+26,Mumbai,nonveg,discover,True,0,1,9.849,,egg fried rice please
+27,Delhi,veg,discover,True,0,1,9.243,,a dessert under 150
+28,Hyderabad,veg,discover,True,0,1,9.294,,a vegetarian dinner without dairy under 350
+29,Pune,nonveg,discover,True,0,1,9.097,,chicken biryani for two
+30,Chennai,jain,discover,True,0,1,9.731,,"jain food, gluten free"

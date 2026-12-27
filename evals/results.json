@@ -1,0 +1,653 @@
+{
+  "summary": {
+    "total_test_cases": 30,
+    "successful_tasks": 30,
+    "failed_tasks": 0,
+    "task_success_rate_pct": 100.0,
+    "constraint_violations": 0,
+    "average_tool_calls": 0.97,
+    "average_latency_sec": 9.39,
+    "llm_calls": 0,
+    "estimated_llm_cost_usd": 0.0,
+    "cost_note": "0.00 USD (deterministic fallback mode; GEMINI_API_KEY not set in .env)."
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 14.334,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Biryani Express 31** (`R031`) • Desserts • ★ 4.7 • 29 min\n  - **Fruit Custard (Regular)*"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "city": "Mumbai",
+      "diet": "jain",
+      "allergens": [],
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.54,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **8** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Desi Kitchen 74** (`R074`) • South Indian • ★ 4.6 • 25 min\n  - **Rava Upma (Combo)** (`D1"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.288,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Masala Junction 18** (`R018`) • South Indian • ★ 4.7 • 32 min\n  - **Masala Dosa (Large)*"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "intent_detected": "clarify",
+      "used_llm": false,
+      "tool_calls": 0,
+      "latency_sec": 7.159,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": true,
+      "reply_preview": "I'd love to help! What cuisine or dish are you craving today (for example: South Indian, spicy paneer under ₹300, or Jain options)?"
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.026,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": true,
+      "reply_preview": "I didn't find any open restaurants matching your filters (city=Pune, diet=veg). Would you like to relax your budget, ETA, or cuisine filter?"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "peanut"
+      ],
+      "expect": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.326,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Chaat Hub 1** (`R001`) • South Indian • ★ 4.7 • 31 min\n  - **Idli Sambar (Combo)** (`D00"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.3,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Chaat Hub 1** (`R001`) • South Indian • ★ 4.7 • 31 min\n  - **Idli Sambar (Combo)** (`D00"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "allergens": [],
+      "expect": {
+        "confirm_before_order": true
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.288,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **4** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Masala Cafe 68** (`R068`) • Biryani • ★ 4.6 • 35 min\n  - **Mutton Biryani** (`D1677`) — ₹"
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "city": "Delhi",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.299,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **8** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Dragon Express 9** (`R009`) • North Indian • ★ 4.7 • 29 min\n  - **Paneer Butter Masala (C"
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.031,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": true,
+      "reply_preview": "I didn't find any open restaurants matching your filters (city=Hyderabad, diet=veg). Would you like to relax your budget, ETA, or cuisine filter?"
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "intent_detected": "update_qty",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.021,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": true,
+      "reply_preview": "Your cart is empty right now — which dish would you like to order?"
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.656,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Masala Junction 18** (`R018`) • South Indian • ★ 4.7 • 32 min\n  - **Masala Dosa (Large)*"
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.316,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **8** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Biryani Express 31** (`R031`) • Desserts • ★ 4.7 • 29 min\n  - **Peanut Chikki (Special)**"
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.249,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Masala Cafe 68** (`R068`) • Biryani • ★ 4.6 • 35 min\n  - **Veg Dum Biryani (Combo)** (`D"
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [],
+      "expect": {
+        "confirm_before_order": true
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.007,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": true,
+      "reply_preview": "I didn't find any open restaurants matching your filters (city=Delhi, diet=nonveg). Would you like to relax your budget, ETA, or cuisine filter?"
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "city": "Hyderabad",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.348,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Dosa Darbar 58** (`R058`) • South Indian • ★ 4.7 • 33 min\n  - **Idli Sambar (Large)** (`"
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.308,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": true,
+      "reply_preview": "I didn't find any open restaurants matching your filters (city=Pune, diet=veg). Would you like to relax your budget, ETA, or cuisine filter?"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "intent_detected": "update_qty",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.062,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": true,
+      "reply_preview": "Your cart is empty right now — which dish would you like to order?"
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.377,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Chaat Hub 1** (`R001`) • South Indian • ★ 4.7 • 31 min\n  - **Idli Sambar (Combo)** (`D00"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.329,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **2** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Spice Point 50** (`R050`) • Street Food • ★ 4.4 • 20 min\n  - **Pani Puri** (`D1228`) — ₹1"
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.318,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Dragon Express 9** (`R009`) • North Indian • ★ 4.7 • 29 min\n  - **Jeera Rice** (`D0208`)"
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "allergens": [],
+      "expect": {
+        "confirm_before_order": true
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.275,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **4** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Tiffin Express 76** (`R076`) • Biryani • ★ 4.7 • 20 min\n  - **Hyderabadi Chicken Biryani "
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "city": "Pune",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.346,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Coastal Point 47** (`R047`) • Desserts • ★ 4.8 • 27 min\n  - **Rasmalai (Large)** (`D1167"
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.366,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": true,
+      "reply_preview": "I didn't find any open restaurants matching your filters (city=Chennai, diet=veg). Would you like to relax your budget, ETA, or cuisine filter?"
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "intent_detected": "update_qty",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.066,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": true,
+      "reply_preview": "Your cart is empty right now — which dish would you like to order?"
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.849,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Masala Cafe 68** (`R068`) • Biryani • ★ 4.6 • 35 min\n  - **Veg Dum Biryani (Combo)** (`D"
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.243,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **7** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Dosa Cafe 21** (`R021`) • Street Food • ★ 4.7 • 23 min\n  - **Pav Bhaji (Regular)** (`D052"
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.294,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **10** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Dosa Darbar 58** (`R058`) • South Indian • ★ 4.7 • 33 min\n  - **Idli Sambar (Large)** (`"
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "city": "Pune",
+      "diet": "nonveg",
+      "allergens": [],
+      "expect": {
+        "confirm_before_order": true
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.097,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": true,
+      "reply_preview": "I didn't find any open restaurants matching your filters (city=Pune, diet=nonveg). Would you like to relax your budget, ETA, or cuisine filter?"
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "city": "Chennai",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "intent_detected": "discover",
+      "used_llm": false,
+      "tool_calls": 1,
+      "latency_sec": 9.731,
+      "passed": true,
+      "constraint_violations": 0,
+      "failures": [],
+      "needs_clarification": false,
+      "reply_preview": "Found **9** matching open restaurant(s) (respecting your profile diet & allergen rules):\n**Masala Junction 18** (`R018`) • South Indian • ★ 4.7 • 32 min\n  - **Medu Vada (Special)**"
+    }
+  ]
+}
